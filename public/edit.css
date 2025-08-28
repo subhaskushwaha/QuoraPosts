@@ -1,0 +1,112 @@
+    /* ===== Edit Post Page Styling ===== */
+
+/* theme */
+:root {
+  --bg: #0f172a;        /* dark slate */
+  --card: #111827;      /* dark card */
+  --text: #e5e7eb;      /* light text */
+  --muted: #9ca3af;     /* muted gray */
+  --accent: #22d3ee;    /* cyan */
+  --accent-2: #60a5fa;  /* blue */
+  --ring: rgba(34,211,238,.25);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #0b1220, var(--bg));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* container card */
+.container {
+  background: var(--card);
+  padding: 28px 32px;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow:
+    0 12px 32px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.05);
+  border: 1px solid rgba(148,163,184,.2);
+  animation: fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(8px);}
+  to   {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 22px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+form {
+  margin-top: 16px;
+}
+
+/* textarea */
+textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,184,.25);
+  background: #1f2937;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* button */
+button {
+  margin-top: 16px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+/* responsive */
+@media (max-width: 480px) {
+  .container { padding: 20px; }
+  textarea { min-height: 120px; }
+}
